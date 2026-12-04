@@ -1,6 +1,9 @@
-/////////////////////
-// Tilt des cartes //
-/////////////////////
+import { loadSection } from '../utils/load-section.js';
+import { loadProject } from '../utils/load-project.js';
+
+/////////////////////////////
+// Intéractions des cartes //
+/////////////////////////////
 
 
 const cards = document.querySelectorAll('.card-tilt');
@@ -24,6 +27,7 @@ function updateTransform(card, rotateX, rotateY) {
         rotateX(${rotateX}deg)
         rotateY(${rotateY}deg)
     `;
+    
 }
 
 // Détection de la souris autour des cartes
@@ -87,15 +91,7 @@ cards.forEach(card => {
             // Une carte est sélectionnée : charger son contenu
             const sectionName = selectedCard.dataset.section;
 
-            fetch(`../utils/load-section.php?section=${encodeURIComponent(sectionName)}`).then(response => {
-
-                if (!response.ok) {
-                    throw new Error('Impossible de charger la section');
-                }
-
-                return response.text();
-
-            })
+            loadSection(sectionName)
             .then(html => {
                 contentSection.innerHTML = html;
             })
@@ -116,15 +112,7 @@ cards.forEach(card => {
 
             const projectName = selectedCard.dataset.section;
 
-            fetch(`../utils/load-project.php?project=${encodeURIComponent(projectName)}`).then(response => {
-
-                if (!response.ok) {
-                    throw new Error('Impossible de charger le projet');
-                }
-
-                return response.text();
-
-            })
+            loadProject(projectName)
             .then(html => {
 
                 projectSection.innerHTML = html;
