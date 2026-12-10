@@ -35,7 +35,7 @@ body {
 
 /* animation du lapin */
 #rabbit {
-    position: fixed;
+    position: absolute;
     width: clamp(32px, 3vw, 64px);
     height: auto;
     transform: translateX(-50%);

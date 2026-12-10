@@ -73,8 +73,8 @@ function positionRabbit() {
 
     const rect = rabbitCard.getBoundingClientRect();
 
-    rabbit.style.left = `${rect.left + rect.width / 2}px`;
-    rabbit.style.top = `${rect.top - rabbit.offsetHeight - 8}px`;
+    rabbit.style.left = `${rect.left + window.scrollX + rect.width / 2}px`;
+    rabbit.style.top = `${rect.top + window.scrollY - rabbit.offsetHeight - 8}px`;
 }
 
 if (rabbit.complete) {
@@ -85,8 +85,13 @@ if (rabbit.complete) {
 
 let rabbitAnimationInProgress = false;
 let rabbitAnimationPlayed = false;
+let rabbitViewportWidth = window.innerWidth;
 
 window.addEventListener('resize', () => {
+    if (window.innerWidth === rabbitViewportWidth) return;
+
+    rabbitViewportWidth = window.innerWidth;
+
     if (!rabbitAnimationInProgress && rabbit.style.display !== 'none') {
         positionRabbit();
     }
@@ -111,7 +116,10 @@ async function animateRabbit() {
     await rabbit.decode();
 
     // 1. Le lapin sursaute puis retombe jusqu'aux 70 % de l'écran
-    const scaredBounceEndTop = Math.max(startTop + 15, window.innerHeight * 0.7);
+    const scaredBounceEndTop = Math.max(
+        startTop + 15,
+        window.scrollY + window.innerHeight * 0.7
+    );
 
     await rabbit.animate(
         [
@@ -148,7 +156,7 @@ async function animateRabbit() {
     await rabbit.animate(
         [
             { left: `${startLeft}px` },
-            { left: `${window.innerWidth / 2}px` }
+            { left: `${window.scrollX + window.innerWidth / 2}px` }
         ],
         {
             duration: 1200,
@@ -157,10 +165,10 @@ async function animateRabbit() {
         }
     ).finished;
 
-    rabbit.style.left = `${window.innerWidth / 2}px`;
+    rabbit.style.left = `${window.scrollX + window.innerWidth / 2}px`;
 
     // 3. Le lapin descend jusqu'en bas de l'écran
-    const endTop = window.innerHeight + rabbit.offsetHeight;
+    const endTop = window.scrollY + window.innerHeight + rabbit.offsetHeight;
 
     await rabbit.animate(
         [
