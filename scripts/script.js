@@ -14,6 +14,10 @@ const projectSection = document.querySelector('#project-section');
 
 const detectionRadius = 200;
 
+const rabbit = document.querySelector('#rabbit');
+
+const rabbitCard = document.querySelector('[data-section="ComparOperator"]');
+
 let selectedCard = null;
 
 // Applique simultanément le tilt et l'agrandissement
@@ -64,6 +68,118 @@ document.addEventListener('mousemove', (event) => {
 
 });
 
+// Position initiale du lapin au-dessus de la carte
+function positionRabbit() {
+
+    const rect = rabbitCard.getBoundingClientRect();
+
+    rabbit.style.left = `${rect.left + rect.width / 2}px`;
+    rabbit.style.top = `${rect.top - rabbit.offsetHeight - 8}px`;
+}
+
+if (rabbit.complete) {
+    positionRabbit();
+} else {
+    rabbit.addEventListener('load', positionRabbit, { once: true });
+}
+
+let rabbitAnimationInProgress = false;
+let rabbitAnimationPlayed = false;
+
+window.addEventListener('resize', () => {
+    if (!rabbitAnimationInProgress && rabbit.style.display !== 'none') {
+        positionRabbit();
+    }
+});
+
+// Animation complète du lapin
+async function animateRabbit() {
+
+    if (rabbitAnimationPlayed) return;
+
+    rabbitAnimationPlayed = true;
+    rabbitAnimationInProgress = true;
+    rabbit.style.display = 'block';
+    positionRabbit();
+
+    // Position de départ
+    const startTop = parseFloat(rabbit.style.top);
+    const startLeft = parseFloat(rabbit.style.left);
+
+    rabbit.src = './assets/sprites/Rabbit_Scared.webp';
+
+    await rabbit.decode();
+
+    // 1. Le lapin sursaute puis retombe jusqu'aux 70 % de l'écran
+    const scaredBounceEndTop = Math.max(startTop + 15, window.innerHeight * 0.7);
+
+    await rabbit.animate(
+        [
+            { top: `${startTop}px` },
+            { top: `${startTop - 35}px` }
+        ],
+        {
+            duration: 300,
+            easing: 'ease-out',
+            fill: 'forwards'
+        }
+    ).finished;
+
+    await rabbit.animate(
+        [
+            { top: `${startTop - 35}px` },
+            { top: `${scaredBounceEndTop}px` }
+        ],
+        {
+            duration: 1400,
+            easing: 'ease-in',
+            fill: 'forwards'
+        }
+    ).finished;
+
+    rabbit.style.top = `${scaredBounceEndTop}px`;
+
+    // 2. Le lapin commence à courir
+    rabbit.src = './assets/sprites/Rabbit_Running.gif';
+
+    await rabbit.decode();
+
+    // Il court horizontalement jusqu'au centre
+    await rabbit.animate(
+        [
+            { left: `${startLeft}px` },
+            { left: `${window.innerWidth / 2}px` }
+        ],
+        {
+            duration: 1200,
+            easing: 'linear',
+            fill: 'forwards'
+        }
+    ).finished;
+
+    rabbit.style.left = `${window.innerWidth / 2}px`;
+
+    // 3. Le lapin descend jusqu'en bas de l'écran
+    const endTop = window.innerHeight + rabbit.offsetHeight;
+
+    await rabbit.animate(
+        [
+            { top: `${scaredBounceEndTop}px` },
+            { top: `${endTop}px` }
+        ],
+        {
+            duration: 1200,
+            easing: 'ease-in',
+            fill: 'forwards'
+        }
+    ).finished;
+
+    rabbit.style.top = `${endTop}px`;
+    rabbit.style.display = 'none';
+    rabbit.src = './assets/sprites/Rabbit_Looking.webp';
+    rabbitAnimationInProgress = false;
+}
+
 cards.forEach(card => {
 
     card.addEventListener('click', () => {
@@ -73,6 +189,11 @@ cards.forEach(card => {
             selectedCard = null;
         } else {
             selectedCard = card;
+        }
+
+        // Animation du lapin si ComparOperator est sélectionné
+        if (selectedCard === rabbitCard) {
+            animateRabbit();
         }
 
         // Réactualise toutes les cartes

@@ -32,3 +32,12 @@ body {
     background: #181A29;
     scrollbar-width: auto;
 }
+
+/* animation du lapin */
+#rabbit {
+    position: fixed;
+    width: clamp(32px, 3vw, 64px);
+    height: auto;
+    transform: translateX(-50%);
+    z-index: 100;
+}
