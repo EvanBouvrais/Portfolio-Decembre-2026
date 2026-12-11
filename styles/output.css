@@ -451,6 +451,74 @@ body {
   transform: translateX(-50%);
   z-index: 100;
 }
+#project-section img {
+  cursor: zoom-in;
+}
+#project-section {
+  min-height: 0;
+}
+#project-section > div {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+#project-image-dialog {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+#project-image-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#project-image-dialog::backdrop {
+  background: rgb(0 0 0 / 85%);
+}
+#project-image-preview {
+  display: block;
+  max-width: 96vw;
+  max-height: 90dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+#project-section > div > div {
+  height: 100%;
+  min-height: 0;
+  padding: clamp(0.75rem, 2dvh, 1.5rem) clamp(0.75rem, 2dvw, 2rem);
+  overflow: hidden;
+}
+#project-section h2 {
+  font-size: clamp(1.75rem, 5dvh, 4.5rem);
+  margin-bottom: clamp(0.35rem, 1.5dvh, 1rem);
+  flex-shrink: 0;
+}
+#project-section p, #project-section ul, #project-section a {
+  font-size: clamp(1rem, 2.2dvh, 2.25rem);
+  line-height: 1.15;
+  margin-bottom: clamp(0.5rem, 3dvh, 1.5rem);
+}
+#project-section ul {
+  overflow: hidden;
+}
+#project-section figure, #project-section figure img {
+  min-height: 0;
+  max-height: 75dvh;
+}
+#project-section figure img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
 @property --tw-scale-x {
   syntax: "*";
   inherits: false;

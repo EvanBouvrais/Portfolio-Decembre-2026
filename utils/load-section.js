@@ -13,7 +13,7 @@ export async function loadSection(sectionName) {
         throw new Error('Section introuvable');
     }
 
-    const response = await fetch(new URL(partialPath, import.meta.url));
+    const response = await fetch(new URL(partialPath, import.meta.url), { cache: 'no-store' });
 
     if (!response.ok) {
         throw new Error('Impossible de charger la section');

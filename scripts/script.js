@@ -18,6 +18,9 @@ const rabbit = document.querySelector('#rabbit');
 
 const rabbitCard = document.querySelector('[data-section="ComparOperator"]');
 
+const projectImageDialog = document.querySelector('#project-image-dialog');
+const projectImagePreview = document.querySelector('#project-image-preview');
+
 let selectedCard = null;
 
 // Applique simultanément le tilt et l'agrandissement
@@ -86,6 +89,31 @@ if (rabbit.complete) {
 let rabbitAnimationInProgress = false;
 let rabbitAnimationPlayed = false;
 let rabbitViewportWidth = window.innerWidth;
+
+projectSection.addEventListener('click', (event) => {
+    if (!(event.target instanceof HTMLImageElement)) return;
+
+    projectImagePreview.src = event.target.currentSrc || event.target.src;
+    projectImagePreview.alt = event.target.alt;
+    projectImageDialog.showModal();
+});
+
+projectImageDialog.addEventListener('click', (event) => {
+    if (event.target === projectImageDialog) {
+        projectImageDialog.close();
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && projectImageDialog.open) {
+        projectImageDialog.close();
+    }
+});
+
+projectImageDialog.addEventListener('close', () => {
+    projectImagePreview.removeAttribute('src');
+    projectImagePreview.alt = '';
+});
 
 window.addEventListener('resize', () => {
     if (window.innerWidth === rabbitViewportWidth) return;
