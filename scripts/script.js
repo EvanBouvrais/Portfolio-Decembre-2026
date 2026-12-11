@@ -90,6 +90,52 @@ let rabbitAnimationInProgress = false;
 let rabbitAnimationPlayed = false;
 let rabbitViewportWidth = window.innerWidth;
 
+function animateProjectSectionBounce() {
+
+    if (projectSection.classList.contains('hidden')) return;
+
+    projectSection.getAnimations().forEach(animation => animation.cancel());
+
+    const frames = [];
+    const frameCount = 90;
+    const apexTime = 0.38;
+    const apexHeight = 7;
+    const dampingRate = 4.5;
+    const oscillationFrequency = Math.PI * 2;
+
+    for (let frame = 0; frame <= frameCount; frame++) {
+        const progress = frame / frameCount;
+        let offset;
+
+        if (progress <= apexTime) {
+            const ascentProgress = progress / apexTime;
+            offset = -apexHeight * (0.5 - 0.5 * Math.cos(Math.PI * ascentProgress));
+        } else {
+            const settleProgress = (progress - apexTime) / (1 - apexTime);
+            const damping = Math.exp(-dampingRate * settleProgress);
+            const angle = oscillationFrequency * settleProgress;
+            const oscillation = Math.cos(angle)
+                + ((dampingRate + 1) / oscillationFrequency) * Math.sin(angle);
+            offset = -apexHeight * damping * (1 - settleProgress) * oscillation;
+        }
+
+        frames.push({
+            transform: `translateY(${offset}dvh)`,
+            offset: progress
+        });
+    }
+
+    projectSection.animate(frames, {
+        duration: 2200,
+        easing: 'linear',
+        fill: 'forwards'
+    }).finished
+        .then(() => {
+            projectSection.style.transform = 'translateY(0)';
+        })
+        .catch(() => {});
+}
+
 projectSection.addEventListener('click', (event) => {
     if (!(event.target instanceof HTMLImageElement)) return;
 
@@ -214,6 +260,7 @@ async function animateRabbit() {
     rabbit.style.display = 'none';
     rabbit.src = './assets/sprites/Rabbit_Looking.webp';
     rabbitAnimationInProgress = false;
+    animateProjectSectionBounce();
 }
 
 cards.forEach(card => {

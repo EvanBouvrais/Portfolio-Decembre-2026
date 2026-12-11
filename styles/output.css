@@ -456,6 +456,9 @@ body {
 }
 #project-section {
   min-height: 0;
+  position: relative;
+  z-index: 90;
+  will-change: transform;
 }
 #project-section > div {
   height: 100%;
